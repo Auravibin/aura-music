@@ -35,7 +35,7 @@
 }
 [data-theme="light"]{--bg:#FBF5F1;--fg:var(--ink);--soft:#5B4F59;--slot:#FFD3E6;--rule:#E3BFD0;--accent:#C4106A}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{background:var(--ink);scroll-behavior:smooth;scroll-padding-top:72px}
 body{background:var(--bg);color:var(--fg);font:400 1.06rem/1.65 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -103,22 +103,21 @@ nav a:hover{color:var(--hot)}
 #songGrid b{display:block;font-weight:600;font-size:1.2rem;line-height:1.2;letter-spacing:-.02em}
 #songGrid small{color:var(--soft);font-size:.92rem}
 
-.about{padding-bottom:clamp(72px,10vw,130px)}
+.about{padding-bottom:clamp(48px,6vw,80px)}
 .about-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
 .about-grid>img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 48%;border-radius:20px;display:block}
 #bioText{margin-top:1.6em}
 #bioText p{margin-bottom:1.1em;max-width:58ch}
-.apps{margin-top:2em;border-top:2px solid var(--rule)}
-.apps a{display:block;text-decoration:none;padding:18px 0;border-bottom:2px solid var(--rule)}
-.apps a:hover b{color:var(--accent)}
-.apps b{font-weight:800;font-size:1.35rem;letter-spacing:-.03em;display:block;line-height:1.3}
-.apps span{color:var(--soft)}
+.app{display:flex;gap:24px;align-items:flex-start;margin-top:2.2em;padding-top:2.2em;border-top:2px solid var(--rule)}
+.app img{width:112px;height:112px;flex:none;border-radius:25px}
+.app h3{font-weight:800;font-size:clamp(1.4rem,2.2vw,1.75rem);line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+.app p{color:var(--soft);margin:.7em 0 1.1em}
 
-footer{background:var(--ink);color:var(--pearl);padding-block:clamp(56px,8vw,96px) calc(40px + env(safe-area-inset-bottom))}
+footer{background:var(--ink);color:var(--pearl);padding-block:clamp(36px,4vw,52px) calc(28px + env(safe-area-inset-bottom));border-top:2px solid #3A333D}
 footer .mail{font-weight:800;letter-spacing:-.045em;font-size:clamp(1.6rem,5.6vw,4.4rem);line-height:1.1;text-decoration:none;overflow-wrap:anywhere}
 footer .mail:hover{color:var(--hot)}
 footer p{color:var(--chrome);margin-bottom:.8em}
-footer .row{gap:28px;margin-top:40px}
+footer .row{gap:28px;margin-top:22px}
 
 #editOverlay{display:none;position:fixed;inset:0;z-index:99;background:rgba(16,13,17,.86);align-items:center;justify-content:center;padding:14px}
 .admin-card{background:var(--bg);color:var(--fg);border:2px solid var(--hot);border-radius:20px;max-width:1000px;width:100%;height:min(90dvh,780px);padding:22px;position:relative;display:flex;flex-direction:column}
@@ -160,6 +159,8 @@ footer .row{gap:28px;margin-top:40px}
   .mars-copy{display:contents}
   .mars-copy>.intro{order:-1}
   .mars-grid{gap:28px}
+  .app{gap:18px}
+  .app img{width:84px;height:84px;border-radius:19px}
   .planets{gap:14px 0;justify-content:space-between}
   .planets li{font-size:1.4rem}
   .pickcard{margin-top:0;padding-top:24px}
@@ -233,8 +234,13 @@ footer .row{gap:28px;margin-top:40px}
       <p>Every planet gets its own album, and every sign gets its own song. Mars in Libra doesn't fight like Mars in Scorpio, so CHECKMATE doesn't sound like VENOM.</p>
       <p>Blending the two is my life's work, and I'm so excited to share it one single at a time.</p>
     </div>
-    <div class="apps">
-      <a href="https://solstere.com" target="_blank" rel="noopener"><b>Solstere</b><span>Learn astrology and follow the sky each day, free.</span></a>
+    <div class="app">
+      <img src="data:image/webp;base64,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" alt="Solstere app icon, a gold star on hot pink">
+      <div>
+        <h3>Download my free web app, Solstere</h3>
+        <p>Learn astrology, follow the sky every day and get to know your own chart. Open it, add it to your home screen, and it works like any other app on your phone.</p>
+        <a class="btn" href="https://solstere.com" target="_blank" rel="noopener">Get Solstere free</a>
+      </div>
     </div>
   </div>
 </div></section>
